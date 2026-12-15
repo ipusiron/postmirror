@@ -2936,7 +2936,8 @@
   }
 
   function photoFailure() {
-    releasePhoto(false);
+    // Drop the failed file so choosing the same file again fires change.
+    releasePhoto();
     photo.step = 'error';
     renderPhoto();
   }
@@ -3220,7 +3221,10 @@
 
   function buildPhoto() {
     element('photo-file').addEventListener('change', event => loadPhoto(event.target.files[0]));
-    element('photo-clear').addEventListener('click', () => releasePhoto());
+    element('photo-clear').addEventListener('click', () => {
+      releasePhoto();
+      element('photo-file').focus();
+    });
     element('photo-back').addEventListener('click', () => {
       try { backPhotoStep(); } catch (_) { photoFailure(); }
     });

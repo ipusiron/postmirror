@@ -179,3 +179,8 @@ test('Live regions: helpers skip writes when the sentences are unchanged', () =>
   assert.equal(target.writes, 5);
   assert.match(app, /replaceChildrenIfChanged\(element\('text-errors'\), paragraphs\)/);
 });
+
+test('failed images are released for retry and clear returns focus to the file input', () => {
+  assert.match(app, /function photoFailure\(\) \{\s*(?:\/\/[^\n]*\n\s*)?releasePhoto\(\);/);
+  assert.match(app, /element\('photo-clear'\)\.addEventListener\('click', \(\) => \{\s*releasePhoto\(\);\s*element\('photo-file'\)\.focus\(\);/);
+});
